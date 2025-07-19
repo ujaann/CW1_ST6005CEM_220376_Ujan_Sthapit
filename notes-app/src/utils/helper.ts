@@ -6,7 +6,9 @@ export const validateEmail= (email:string):boolean => {
 export const getInitials =(name:string):string => {
     const words=name.split(" ");
     let initials="";
-    for (let i = 0; i < Math.min(words.length),2; i++) {
+    for (let i = 0; i < Math.min(words.length,2); i++) {
+        
+        
         initials+=words[i][0];
         // first words first letter
     }

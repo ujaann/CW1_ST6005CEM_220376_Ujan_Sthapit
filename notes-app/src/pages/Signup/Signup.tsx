@@ -31,8 +31,8 @@ const Signup = () => {
    <>
     
       <Navbar />
-      <div className="flex items-center justify-center mt-2">
-        <div className="w-96 bg-white border border-slate-400 rounded-x px-7 py-10">
+      <div className="flex items-center justify-center mt-24">
+        <div className="w-96 bg-white border border-slate-400 rounded-xl px-7 py-10">
           <form onSubmit={handleSignUp} >
             <h4 className="text-2xl mb-7">Signup</h4>
             <input
@@ -61,7 +61,7 @@ const Signup = () => {
 
             <p className="text-sm text-center mt-4">
               Already have an account?{" "}
-              <Link to="/signup" className="font-medium text-primary underline">
+              <Link to="/login" className="font-medium text-primary underline">
                 Login
               </Link>
             </p>
