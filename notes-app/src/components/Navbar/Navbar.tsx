@@ -1,8 +1,10 @@
 import React from "react";
 import ProfileInfo from "../ProfileInfo/ProfileInfo";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
-  const onLogout= async () => {
+  const navigate=useNavigate();
+  const onLogout=  () => {
     navigate("/login");
   }
   return (
