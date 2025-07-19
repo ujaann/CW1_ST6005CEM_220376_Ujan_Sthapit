@@ -2,10 +2,12 @@ import React from "react";
 import { getInitials } from "../../utils/helper";
 
 type ProfileInfoProps = {
-  onLogout: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  
+  onLogout: () => void;
 };
 
 const ProfileInfo = ({ onLogout }: ProfileInfoProps) => {
+  
   const name = "Ujan Sthapit";
   return (
     <div className="flex items-center gap-3">
