@@ -64,7 +64,7 @@ const loginUser = async (req, res,) => {
     }
     const userInfo = await User.findOne({ email: email });
     if (!userInfo) {
-        return res.status(400).json({ massage: "User not found" });
+        return res.status(400).json({ error: true, message: "User not found" });
     }
 
     if (userInfo.email === email && userInfo.password === password) {
@@ -78,13 +78,32 @@ const loginUser = async (req, res,) => {
                 accessToken,
             }
         );
-    }else{
+    } else {
         return res.status(400).json({
-            error:true,
-            message:"Invalid Credentials"
+            error: true,
+            message: "Invalid Credentials"
         });
     }
 };
 
+const getUser = async (req, res) => {
+    const { user } = req.user;
 
-module.exports = { registerUser,loginUser };
+    const isUser = await User.findOne({ _id: user._id });
+
+    if (!isUser) {
+        return res.sendStatus(401);
+    }
+    return res.json({
+        user: {
+            _id: isUser._id,
+            fullName: isUser.fullName,
+            email: isUser.email,
+            createdOn: isUser.createdOn,
+        },
+        message: "",
+    })
+}
+
+
+module.exports = { registerUser, loginUser, getUser };
