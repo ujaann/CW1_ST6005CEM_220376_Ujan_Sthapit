@@ -18,6 +18,7 @@ mongoose.connect(config.connectionString);
 const jwt=require("jsonwebtoken");
 const {authenticateToken}=require("./src/utils/utilities");
 const userRoutes=require("./src/user_routes")
+const noteRoutes=require("./src/notes_routes")
 
 
 app.get("/",(req,res)=>{
@@ -25,6 +26,7 @@ app.get("/",(req,res)=>{
 });
 
 app.use('/api/user',userRoutes);
+app.use('/api/note',noteRoutes);
 app.listen(3000);
 
 module.exports=app;
