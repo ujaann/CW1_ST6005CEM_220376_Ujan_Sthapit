@@ -2,20 +2,38 @@ import React, { useState } from "react";
 import ProfileInfo from "../Cards/ProfileInfo";
 import { useNavigate } from "react-router-dom";
 import SearchBar from "../SearchBar/SearchBar";
+import type { UserProfile } from "../../pages/Home/user_reponse";
 
-const Navbar = () => {
+interface NavbarProps {
+  userInfo: UserProfile | null;
+  onSearchNote: (query:string)=>void;
+  handleClearSearch: ()=>void;
+}
+
+const Navbar = ({ userInfo,onSearchNote,handleClearSearch }: NavbarProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate=useNavigate();
+  
   const onLogout=  () => {
+    localStorage.clear();
     navigate("/login");
   }
   const handleSearch=  () => {
-    console.log(searchQuery);
+    if (searchQuery.length===0) {
+      handleClearSearch();
+    }
+    if (searchQuery) {
+      onSearchNote(searchQuery);
+    }
     
   }
   const onClearSearch=  () => {
     setSearchQuery("");
+    handleClearSearch();
   }
+
+
+
   return (
     <div className="bg-white flex items-center justify-between px-6 py-2 drop-shadow">
       <h1 className="text-xl font-medium text-black py-2">Notes</h1>
@@ -26,7 +44,8 @@ const Navbar = () => {
       }}
       handleSearch={handleSearch}
       onClearSearch={onClearSearch}/>
-      <ProfileInfo onLogout={onLogout}/>
+      {userInfo &&
+      <ProfileInfo userInfo={userInfo} onLogout={onLogout}/>}
     </div>
   );
 };
