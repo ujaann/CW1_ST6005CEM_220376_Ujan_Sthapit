@@ -12,6 +12,9 @@ const TagInput = ({ tags, setTags }: TagProp) => {
   };
 
   const addNewTag = () => {
+    if (tags.includes(inputValue.trim())) {
+      return;
+    }
     if (inputValue.trim() !== "") {
       setTags([...tags, inputValue.trim()]);
       setInputValue("");
@@ -19,11 +22,12 @@ const TagInput = ({ tags, setTags }: TagProp) => {
   };
   const handleRemoveTag = (index:number) => {
     
-    if (index<-1||index>tags.length) {
+    if (index<0||index>tags.length) {
       return;
     }
-    tags.splice(index,1)
-    setTags(tags);
+    setTags(tags.filter((_, i) => i !== index));
+
+    
     
   };
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -37,7 +41,7 @@ const TagInput = ({ tags, setTags }: TagProp) => {
         {tags.map((tag, index) => (
           <span key={index} className="flex items-center gap-2 text-sm text-slate-900 bg-slate-100 px-3 py-1 rounded">
             # {tag}
-            <button onClick={()=>handleRemoveTag(index)}>
+            <button className="cursor-pointer" onClick={()=>handleRemoveTag(index)}>
               <MdClose />
             </button>
           </span>
