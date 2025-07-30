@@ -1,14 +1,17 @@
 import React, { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import PasswordInput from "../../components/Input/PasswordInput";
 import { validateEmail } from "../../utils/helper";
+import axiosInstance from "../../utils/axiosInstance";
+import type { LoginApiResponse } from "./login_response";
+import { normalizeError } from "../../utils/error_type_guard";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string|null>(null);
-
+  const navigate=useNavigate();
   async function handleLogin(e:FormEvent<HTMLFormElement> ) {
     e.preventDefault();
     if (!validateEmail(email)) {
@@ -20,13 +23,39 @@ const Login = () => {
       return;
     }
     setError(null);
+   try {
+    const response = await axiosInstance.post<LoginApiResponse>('/api/user/login', {
+      email,
+      password,
+    });
+
+    // TypeScript now knows response.data is LoginApiResponse
+    if (!response.data.error) {
+      // Success case
+      localStorage.setItem('token', response.data.accessToken);
+      navigate('/dashboard');
+    } else {
+      // This shouldn't happen with status 200, but just in case
+      setError(response.data.message);
+    }
+  } catch (error) {
+    // Clean error handling with normalized errors
+    const normalizedError = normalizeError(error);
+    setError(normalizedError.message);
+    
+    // Optional: Log detailed error for debugging
+    console.error('Login error:', {
+      message: normalizedError.message,
+      statusCode: normalizedError.statusCode,
+    });
+  }
 
     //TODO: CALL login api
   }
   return (
     <>
   
-      <Navbar />
+      <Navbar userInfo={null} />
       <div className="flex items-center justify-center mt-24">
         <div className="w-96 bg-white border border-slate-400 rounded-xl px-7 py-10">
           <form onSubmit={handleLogin}>
