@@ -1,25 +1,95 @@
 import React, { useState } from "react";
 import TagInput from "../../components/Input/TagInput";
 import { MdClose } from "react-icons/md";
+import axiosInstance from "../../utils/axiosInstance";
+import type { Note, NoteSuccessResponse } from "./notes_response";
+import { normalizeError } from "../../utils/error_type_guard";
 
 interface AddEditNotesProp {
-  type:"add"|"edit"
+  type: "add" | "edit";
+  noteData: Note | null;
   onCloseCallback: () => void;
+  onAddCallback: (note: Note) => void;
+  onEditCallback: (note: Note) => void;
 }
 
-const AddEditNotes = ({ onCloseCallback,type }: AddEditNotesProp) => {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [tags, setTags] = useState<string[]>([]);
+const AddEditNotes = ({
+  onCloseCallback,
+  type,
+  onAddCallback,
+  onEditCallback,
+  noteData,
+}: AddEditNotesProp) => {
+
+  const [title, setTitle] = useState(type === "edit" && noteData ? noteData.title : "");
+  const [content, setContent] = useState(type === "edit" && noteData ? noteData.content : "");
+  const [tags, setTags] = useState<string[]>(type === "edit" && noteData ? noteData.tags : []);
   const [error, setError] = useState<string | null>(null);
 
-  const addNote=async () => {
-    
-  }
+  const clearAll = () => {
+    setTitle("");
+    setContent("");
+    setTags([]);
+    setError(null);
+  };
 
-  const editNote=async () => {
-   
-  }
+  const addNote = async () => {
+    try {
+      const response = await axiosInstance.post<NoteSuccessResponse>(
+        "/api/note/add-note",
+        {
+          title,
+          content,
+          tags,
+        }
+      );
+      if (!response.data.error) {
+        onAddCallback(response.data.note);
+        clearAll();
+      } else {
+        setError(response.data.message);
+      }
+    } catch (error) {
+      // Clean error handling with normalized errors
+      const normalizedError = normalizeError(error);
+      setError(normalizedError.message);
+
+      // Optional: Log detailed error for debugging
+      console.error("Add error:", {
+        message: normalizedError.message,
+        statusCode: normalizedError.statusCode,
+      });
+    }
+  };
+
+  const editNote = async () => {
+    try {
+      const response = await axiosInstance.put<NoteSuccessResponse>(
+        `/api/note/edit-note/${noteData?._id}`,
+        {
+          title,
+          content,
+          tags,
+        }
+      );
+      if (!response.data.error) {
+        onEditCallback(response.data.note);
+        onCloseCallback();
+      } else {
+        setError(response.data.message);
+      }
+    } catch (error) {
+      // Clean error handling with normalized errors
+      const normalizedError = normalizeError(error);
+      setError(normalizedError.message);
+
+      // Optional: Log detailed error for debugging
+      console.error("Add error:", {
+        message: normalizedError.message,
+        statusCode: normalizedError.statusCode,
+      });
+    }
+  };
 
   const handleAddNote = () => {
     if (!title) {
@@ -31,9 +101,9 @@ const AddEditNotes = ({ onCloseCallback,type }: AddEditNotesProp) => {
       return;
     }
     setError(null);
-    if (type==="add") {
+    if (type === "add") {
       addNote();
-    }else{
+    } else {
       editNote();
     }
   };
@@ -70,8 +140,11 @@ const AddEditNotes = ({ onCloseCallback,type }: AddEditNotesProp) => {
         <TagInput tags={tags} setTags={setTags} />
       </div>
       {error && <p className="text-red-500 text-xs pt-4">{error}</p>}
-      <button onClick={()=>handleAddNote()} className="btn-primary font-medium mt-5 p-3">
-      ADD
+      <button
+        onClick={() => handleAddNote()}
+        className="btn-primary font-medium mt-5 p-3"
+      >
+        {type==="add"?"ADD":"EDIT"}
       </button>
     </div>
   );
