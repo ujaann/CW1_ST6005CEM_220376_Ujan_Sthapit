@@ -44,7 +44,7 @@ const registerUser = async (req, res) => {
     });
 
     return res.json({
-        error: false, user, accessToken, message: "Registration Successful",
+        error: false, email:user.email, accessToken, message: "Registration Successful",
     });
 };
 
@@ -92,9 +92,13 @@ const getUser = async (req, res) => {
     const isUser = await User.findOne({ _id: user._id });
 
     if (!isUser) {
-        return res.sendStatus(401);
+        return res.sendStatus(401).json({
+            error:true,
+            message:"Internal Server Error"
+        });
     }
     return res.json({
+        error:false,
         user: {
             _id: isUser._id,
             fullName: isUser.fullName,
@@ -102,8 +106,7 @@ const getUser = async (req, res) => {
             createdOn: isUser.createdOn,
         },
         message: "",
-    })
+    });
 }
-
 
 module.exports = { registerUser, loginUser, getUser };
