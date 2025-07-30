@@ -30,7 +30,14 @@ const addNote = async (req, res) => {
         await note.save();
         return res.json({
             error: false,
-            note, message: "Note added successfully",
+            note: {
+                _id: note._id,
+                isPinned: note.isPinned,
+                title: note.title,
+                content: note.content,
+                tags: note.tags,
+                createdOn: note.createdOn,
+            }, message: "Note added successfully",
         });
     } catch (error) {
         console.error(error);
@@ -68,7 +75,14 @@ const editNote = async (req, res) => {
         await note.save();
         return res.json({
             error: false,
-            note, message: "Note edited successfully",
+            note: {
+                _id: note._id,
+                isPinned: note.isPinned,
+                title: note.title,
+                content: note.content,
+                tags: note.tags,
+                createdOn: note.createdOn,
+            }, message: "Note edited successfully",
         });
     } catch (error) {
         console.error(error);
@@ -97,7 +111,14 @@ const pinNote = async (req, res) => {
         await note.save();
         return res.json({
             error: false,
-            note, message: "Note edited successfully",
+            note: {
+                _id: note._id,
+                isPinned: note.isPinned,
+                title: note.title,
+                content: note.content,
+                tags: note.tags,
+                createdOn: note.createdOn,
+            }, message: "Note edited successfully",
         });
     } catch (error) {
         console.error(error);
@@ -113,6 +134,7 @@ const getUserNotes = async (req, res) => {
 
     try {
         const notes = await Note.find({ userId: user._id })
+            .select('-userId -__v')
             .sort({ isPinned: -1 });
 
         return res.json({
@@ -154,5 +176,40 @@ const deleteNote = async (req, res) => {
         });
     }
 };
+const searchNote = async (req, res) => {
+    const { user } = req.user;
+    const { query } = req.query;
 
-module.exports = { addNote, editNote, getUserNotes, deleteNote, pinNote }
+    // Validate query exists and is string
+    if (!query || typeof query !== 'string') {
+        return res.status(400).json({
+            error: true,
+            message: "Valid search query required",
+        });
+    }
+    // Sanitize input - escape regex special characters
+    const sanitizedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+        const notes = await Note.find({
+            userId: user._id, $or: [
+              {  title: { $regex: sanitizedQuery, $options: 'i' }},
+                {content: { $regex: sanitizedQuery, $options: 'i' }}
+            ],
+        })
+            .select('-userId -__v')
+            .sort({ isPinned: -1 });
+        return res.json({
+            error: false,
+            notes,
+            message: `Note found for ${query} successfully`,
+        });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            error: true,
+            message: "Internal server Error",
+        });
+    }
+};
+
+module.exports = { addNote, editNote, getUserNotes, deleteNote, pinNote,searchNote }
