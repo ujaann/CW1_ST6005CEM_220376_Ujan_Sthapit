@@ -1,22 +1,15 @@
-const jwt = require("jsonwebtoken");
 
-function authenticateToken(req, res, next) {
 
-    const authHeader = req.header("authorization");
-    const token = authHeader && authHeader.split(" ")[1];
-    if (!token) {
-        return res.sendStatus(401);
-    }
-
-    jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, user) => {
-        if (err) {
-            return res.sendStatus(401);
-        }
-        req.user = user;
-        next();
-    });
-}
+const attachCookiesToResponse = (res, token) => {
+  res.cookie('token', token, {
+    httpOnly: true,
+    expires: new Date(Date.now() + 24 * 60 * 60 * 1000), // 1 day
+    secure: true,
+    signed: true,
+    sameSite: 'lax'
+  });
+};
 
 module.exports = {
-    authenticateToken,
+    attachCookiesToResponse,
 };
