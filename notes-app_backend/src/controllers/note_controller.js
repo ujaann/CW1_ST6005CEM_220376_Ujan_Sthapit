@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 
 const addNote = async (req, res) => {
     const { title, content, tags } = req.body;
-    const { user } = req.user;
+    const  user  = req.user;
 
     if (!title) {
         return res.status(400).json({
@@ -25,7 +25,7 @@ const addNote = async (req, res) => {
             title,
             content,
             tags: tags || [],
-            userId: user._id,
+            userId: user.id,
         });
         await note.save();
         return res.json({
@@ -51,7 +51,7 @@ const addNote = async (req, res) => {
 const editNote = async (req, res) => {
     const noteId = req.params.noteId;
     const { title, content, tags, isPinned } = req.body;
-    const { user } = req.user;
+    const  user  = req.user;
 
     if (!title && !content && !tags) {
         return res.status(400).json({
@@ -61,7 +61,7 @@ const editNote = async (req, res) => {
     }
 
     try {
-        const note = await Note.findOne({ _id: noteId, userId: user._id });
+        const note = await Note.findOne({ _id: noteId, userId: user.id });
         if (title)
             note.title = title;
         if (content)
@@ -96,7 +96,7 @@ const editNote = async (req, res) => {
 const pinNote = async (req, res) => {
     const noteId = req.params.noteId;
     const { isPinned } = req.body;
-    const { user } = req.user;
+    const  user  = req.user;
 
     if (isPinned == undefined) {
         return res.status(400).json({
@@ -106,7 +106,7 @@ const pinNote = async (req, res) => {
     }
 
     try {
-        const note = await Note.findOne({ _id: noteId, userId: user._id });
+        const note = await Note.findOne({ _id: noteId, userId: user.id });
         note.isPinned = isPinned;
         await note.save();
         return res.json({
@@ -130,10 +130,10 @@ const pinNote = async (req, res) => {
 };
 
 const getUserNotes = async (req, res) => {
-    const { user } = req.user;
+    const  user  = req.user;
 
     try {
-        const notes = await Note.find({ userId: user._id })
+        const notes = await Note.find({ userId: user.id })
             .select('-userId -__v')
             .sort({ isPinned: -1 });
 
@@ -151,11 +151,11 @@ const getUserNotes = async (req, res) => {
 };
 
 const deleteNote = async (req, res) => {
-    const { user } = req.user;
+    const  user  = req.user;
     const noteId = req.params.noteId;
 
     try {
-        const note = await Note.findOne({ _id: noteId, userId: user._id });
+        const note = await Note.findOne({ _id: noteId, userId: user.id });
         if (!note) {
             return res.status(404).json({
                 error: true,
@@ -177,7 +177,7 @@ const deleteNote = async (req, res) => {
     }
 };
 const searchNote = async (req, res) => {
-    const { user } = req.user;
+    const  user  = req.user;
     const { query } = req.query;
 
     // Validate query exists and is string
@@ -191,7 +191,7 @@ const searchNote = async (req, res) => {
     const sanitizedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     try {
         const notes = await Note.find({
-            userId: user._id, $or: [
+            userId: user.id, $or: [
               {  title: { $regex: sanitizedQuery, $options: 'i' }},
                 {content: { $regex: sanitizedQuery, $options: 'i' }}
             ],
