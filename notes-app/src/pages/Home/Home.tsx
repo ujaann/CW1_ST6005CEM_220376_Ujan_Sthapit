@@ -19,6 +19,7 @@ import type {
 } from "./notes_response";
 import { Toast, type ToastType } from "../../components/Toasts/Toast";
 import EmptyCard from "../../components/Cards/EmptyCard";
+import { useAuth } from "../../utils/auth_context";
 
 type ModalState = {
   isShown: boolean;
@@ -63,6 +64,15 @@ const Home = () => {
   const [allNotes, setAllNotes] = useState<Note[] | null>(null);
   const [isSearch, setIsSearch] = useState(false);
   const navigate = useNavigate();
+  const {isAuthenticated}=useAuth();
+
+  useEffect(() => {
+    
+    if (!isAuthenticated ) {
+      navigate('/login');
+    }
+  }, [isAuthenticated,navigate]);
+  
 
   const handleAddNote = (newNote: Note) => {
     setAllNotes((prev) => (prev ? [...prev, newNote] : [newNote]));
