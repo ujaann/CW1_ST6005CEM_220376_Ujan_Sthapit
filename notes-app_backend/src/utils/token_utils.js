@@ -8,7 +8,7 @@ const generateAccessToken = (user) => {
     },
     process.env.ACCESS_TOKEN_SECRET,
     {
-      expiresIn: "7d", algorithm: 'HS256', issuer: 'notes-app',
+      expiresIn: "1h", algorithm: 'HS256', issuer: 'notes-app',
       audience: 'notes-app-react',
     }
   );
@@ -23,7 +23,7 @@ const generateRefreshToken = (user) => {
     },
     process.env.REFRESH_TOKEN_SECRET,
     {
-      expiresIn: "30d", algorithm: 'HS256', issuer: 'notes-app',
+      expiresIn: "15d", algorithm: 'HS256', issuer: 'notes-app',
       audience: 'notes-app-react',
     }
   );
