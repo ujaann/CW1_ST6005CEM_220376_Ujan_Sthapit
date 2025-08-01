@@ -96,7 +96,7 @@ const registerUser = async (req, res) => {
 
         // });
     } catch (err) {
-        console.error("Registration error:", err);
+        // console.error("Registration error:", err);
         return res.status(500).json({
             error: true,
             message: "Internal Server Error"
@@ -126,7 +126,7 @@ const logout = async (req, res) => {
         // Session logout
         req.session.destroy((err) => {
             if (err) {
-                console.error('Session destruction error:', err);
+                // console.error('Session destruction error:', err);
                 return res.status(500).json({
                     error: true,
                     message: 'Logout failed'

@@ -55,10 +55,10 @@ const AddEditNotes = ({
       setError(normalizedError.message);
 
       // Optional: Log detailed error for debugging
-      console.error("Add error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Add error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
 
@@ -84,10 +84,10 @@ const AddEditNotes = ({
       setError(normalizedError.message);
 
       // Optional: Log detailed error for debugging
-      console.error("Add error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Add error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
 

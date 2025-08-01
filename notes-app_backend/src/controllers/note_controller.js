@@ -40,7 +40,7 @@ const addNote = async (req, res) => {
             }, message: "Note added successfully",
         });
     } catch (error) {
-        console.error(error);
+        // console.error(error);
         return res.status(500).json({
             error: true,
             message: "Internal server Error",
@@ -85,7 +85,7 @@ const editNote = async (req, res) => {
             }, message: "Note edited successfully",
         });
     } catch (error) {
-        console.error(error);
+        // console.error(error);
         return res.status(500).json({
             error: true,
             message: "Internal server Error",
@@ -121,7 +121,7 @@ const pinNote = async (req, res) => {
             }, message: "Note edited successfully",
         });
     } catch (error) {
-        console.error(error);
+        // console.error(error);
         return res.status(500).json({
             error: true,
             message: "Internal server Error",
@@ -142,7 +142,7 @@ const getUserNotes = async (req, res) => {
             notes, message: "All notes are retrieved successfully",
         });
     } catch (error) {
-        console.error(error);
+        // console.error(error);
         return res.status(500).json({
             error: true,
             message: "Internal server Error",
@@ -169,7 +169,7 @@ const deleteNote = async (req, res) => {
             message: "Note deleted successfully",
         });
     } catch (error) {
-        console.error(error);
+        // console.error(error);
         return res.status(500).json({
             error: true,
             message: "Internal server Error",
@@ -204,7 +204,7 @@ const searchNote = async (req, res) => {
             message: `Note found for ${query} successfully`,
         });
     } catch (error) {
-        console.error(error);
+        // console.error(error);
         return res.status(500).json({
             error: true,
             message: "Internal server Error",

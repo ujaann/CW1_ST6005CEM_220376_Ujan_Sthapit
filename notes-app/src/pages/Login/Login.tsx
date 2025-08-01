@@ -52,10 +52,10 @@ const Login = () => {
       }
       setError(normalizedError.message);
       // Optional: Log detailed error for debugging
-      console.error("Login error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Login error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
   return (

@@ -67,10 +67,10 @@ const Signup = () => {
       }
       setError(normalizedError.message);
       // Optional: Log detailed error for debugging
-      console.error("Register error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Register error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
   return (

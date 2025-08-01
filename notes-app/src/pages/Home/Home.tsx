@@ -115,10 +115,10 @@ const Home = () => {
       const normalizedError = normalizeError(error);
 
       // Optional: Log detailed error for debugging
-      console.error("Add error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Add error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
 
@@ -137,17 +137,17 @@ const Home = () => {
       if (!response.data.error) {
         handleDeleteNote(note._id);
       } else {
-        console.error(response.data.message);
+        // console.error(response.data.message);
       }
     } catch (error) {
       // Clean error handling with normalized errors
       const normalizedError = normalizeError(error);
 
       // Optional: Log detailed error for debugging
-      console.error("Add error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Add error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
 
@@ -167,10 +167,10 @@ const Home = () => {
         //if user unauthorized then logout immediately
         navigate("/login");
       }
-      console.error("Server error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Server error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
 
@@ -190,10 +190,10 @@ const Home = () => {
         //if user unauthorized then logout immediately
         navigate("/login");
       }
-      console.error("Server error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Server error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
 

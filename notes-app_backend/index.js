@@ -94,7 +94,7 @@ const globalLimiter = rateLimit({
 
 // Global error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  // console.error(err.stack);
   res.status(500).json({ error: 'Internal server error' });
 });
 
@@ -106,7 +106,7 @@ app.use('/api/user/login', authLimiter);
 app.use('/api/user/refresh-token', authLimiter);
 
 server.listen(3000, () => {
-  console.log('HTTPS Server running on https://localhost:3000');
+  // console.log('HTTPS Server running on https://localhost:3000');
 });
 
 module.exports = app;
