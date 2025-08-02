@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 
 import Navbar from "../../components/Navbar/Navbar";
 import NoteCard from "../../components/Cards/NoteCard";
@@ -112,7 +112,7 @@ const Home = () => {
       // }
     } catch (error) {
       // Clean error handling with normalized errors
-      const normalizedError = normalizeError(error);
+      // const normalizedError = normalizeError(error);
 
       // Optional: Log detailed error for debugging
       // console.error("Add error:", {
@@ -141,7 +141,7 @@ const Home = () => {
       }
     } catch (error) {
       // Clean error handling with normalized errors
-      const normalizedError = normalizeError(error);
+      // const normalizedError = normalizeError(error);
 
       // Optional: Log detailed error for debugging
       // console.error("Add error:", {
@@ -278,10 +278,11 @@ const Home = () => {
         <button
           className="w-16 h-16 flex items-center justify-center rounded-2xl bg-primary hover:bg-blue-700 absolute right-10 bottom-10"
           onClick={() => {
-            setOpenAddEditModal((prev) => ({
-              ...prev,
+            setOpenAddEditModal({
+              data:null,
+              type:"add",
               isShown: true,
-            }));
+            });
           }}
         >
           <MdAdd className="text-3xl text-white" />

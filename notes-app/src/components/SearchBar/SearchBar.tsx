@@ -1,4 +1,4 @@
-import React, { type ChangeEvent } from "react";
+import  { type ChangeEvent } from "react";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { IoMdClose } from "react-icons/io";
 

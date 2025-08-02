@@ -1,4 +1,4 @@
-import React, {
+import  {
   createContext,
   useContext,
   useEffect,
@@ -6,7 +6,7 @@ import React, {
   type ReactNode,
 } from "react";
 import { useNavigate } from "react-router-dom";
-import axiosInstance, { setupAxiosInterceptors } from "./axiosInstance";
+import  { setupAxiosInterceptors } from "./axiosInstance";
 
 type AuthContextType = {
   token: string | null;

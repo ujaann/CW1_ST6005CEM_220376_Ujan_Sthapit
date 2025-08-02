@@ -1,4 +1,4 @@
-import React from "react";
+
 import { MdCreate, MdDelete, MdOutlinePushPin } from "react-icons/md";
 
 interface NoteCardProps {

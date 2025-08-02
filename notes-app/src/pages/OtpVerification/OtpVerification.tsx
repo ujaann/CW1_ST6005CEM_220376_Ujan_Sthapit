@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar/Navbar';
 import axiosInstance from '../../utils/axiosInstance'; // Adjust path as needed
 import { useAuth } from '../../utils/auth_context';
-import type { ResendOtpApiResponse, VerifyOtpApiResponse, VerifyOtpResponse } from './otp_response';
+import type { ResendOtpApiResponse, VerifyOtpApiResponse } from './otp_response';
 
 interface LocationState {
   email?: string;

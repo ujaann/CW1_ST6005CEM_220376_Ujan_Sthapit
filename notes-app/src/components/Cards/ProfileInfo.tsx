@@ -1,4 +1,4 @@
-import React from "react";
+
 import { getInitials } from "../../utils/helper";
 import type { UserProfile } from "../../pages/Home/user_reponse";
 

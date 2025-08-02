@@ -9,8 +9,13 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss(),],
   build: {
+
     minify:"esbuild",
     sourcemap: false, // important: prevents readable debugging
+  },
+
+  preview:{
+    port:5173
   },
   
   server:{
