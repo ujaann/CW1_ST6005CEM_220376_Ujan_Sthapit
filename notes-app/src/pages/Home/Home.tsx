@@ -216,10 +216,10 @@ const Home = () => {
         //if user unauthorized then logout immediately
         navigate("/login");
       }
-      console.error("Server error:", {
-        message: normalizedError.message,
-        statusCode: normalizedError.statusCode,
-      });
+      // console.error("Server error:", {
+      //   message: normalizedError.message,
+      //   statusCode: normalizedError.statusCode,
+      // });
     }
   };
   const handleClearSearch = async () => {

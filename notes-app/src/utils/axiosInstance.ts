@@ -1,8 +1,6 @@
 import axios from "axios";
 import { BASE_URL } from "./constants";
-import {  type NavigateFunction } from "react-router-dom";
-
-
+import { type NavigateFunction } from "react-router-dom";
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
@@ -12,16 +10,16 @@ const axiosInstance = axios.create({
   },
 });
 
-
-
-
 axiosInstance.defaults.withCredentials = true;
 
-export const setupAxiosInterceptors = (navigate: NavigateFunction, token:  string | null,storeToken:(token: string) => void) => {
+export const setupAxiosInterceptors = (
+  navigate: NavigateFunction,
+  token: string | null,
+  storeToken: (token: string) => void
+) => {
   // Request interceptor
   axiosInstance.interceptors.request.use(
     (config) => {
-      
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       }
@@ -35,18 +33,22 @@ export const setupAxiosInterceptors = (navigate: NavigateFunction, token:  strin
     (response) => response,
     async (error) => {
       const originalRequest = error.config;
-      
+
       // Token expired case
-      if (error.response?.status === 401 && !originalRequest._retry) {
+      if ((error.response?.status === 401 && !originalRequest._retry, token)) {
         originalRequest._retry = true;
-        
+
         try {
-          const { data } = await axios.post(`${BASE_URL}api/user/refresh-token`, {}, { 
-            withCredentials: true 
-          });
+          const { data } = await axios.post(
+            `${BASE_URL}api/user/refresh-token`,
+            {},
+            {
+              withCredentials: true,
+            }
+          );
           const newToken = data.accessToken;
-          
-         storeToken(newToken);
+
+          storeToken(newToken);
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
           return axiosInstance(originalRequest);
         } catch (refreshError) {
@@ -55,12 +57,12 @@ export const setupAxiosInterceptors = (navigate: NavigateFunction, token:  strin
           return Promise.reject(refreshError);
         }
       }
-      
+
       // Other 401 cases
       if (error.response?.status === 401) {
         navigate("/login");
       }
-      
+
       return Promise.reject(error);
     }
   );

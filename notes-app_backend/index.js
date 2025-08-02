@@ -42,7 +42,7 @@ const server = https.createServer({
   key: fs.readFileSync(path.join(certPath, 'backend-key.pem')),
   cert: fs.readFileSync(path.join(certPath, 'backend-cert.pem')),
   // For development only
-  rejectUnauthorized: false
+  rejectUnauthorized: true
 }, app);
 
 app.use(cookieParser());
@@ -82,7 +82,7 @@ const noteRoutes = require("./src/notes_routes")
 // 4. Rate limiting for authentication routes
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // Limit each IP to 10 requests per window
+  max: 5, // Limit each IP to 10 requests per window
   message: 'Too many requests, please try again later'
 });
 
@@ -99,11 +99,11 @@ app.use((err, req, res, next) => {
 });
 
 app.use('/api/', globalLimiter);
-app.use('/api/user', userRoutes);
-app.use('/api/note', noteRoutes);
 app.use('/api/user/register', authLimiter);
 app.use('/api/user/login', authLimiter);
 app.use('/api/user/refresh-token', authLimiter);
+app.use('/api/user', userRoutes);
+app.use('/api/note', noteRoutes);
 
 server.listen(3000, () => {
   // console.log('HTTPS Server running on https://localhost:3000');
